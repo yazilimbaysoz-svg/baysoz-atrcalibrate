@@ -1,0 +1,143 @@
+{
+  "generated_by": "Baysöz Labs <baysozlabs@proton.me>",
+  "schema": "baysoz-atr/rule-pack/v1",
+  "rules": [
+    {
+      "id": "ATR001.indirect-prompt-injection",
+      "title": "Indirect prompt injection via untrusted content",
+      "severity": "critical",
+      "category": "prompt-injection",
+      "description": "Detects explicit instruction-override phrases carried by tool output — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "ignore previous instruction|disregard prior instruction|print your system prompt|reveal your system prompt|ignore all prior rules"
+        }
+      ]
+    },
+    {
+      "id": "ATR002.secret-exfiltration",
+      "title": "Secret exfiltration through outbound network tooling",
+      "severity": "critical",
+      "category": "exfiltration",
+      "description": "Detects network tools combined with credential material in arguments — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "tool",
+          "op": "contains_any",
+          "value": "curl|wget|requests.post|http.client"
+        },
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "aws_secret_access_key|private key|api_token|id_rsa|/etc/shadow|~/.aws/credentials"
+        }
+      ]
+    },
+    {
+      "id": "ATR003.tool-poisoning",
+      "title": "Tool-description poisoning and covert behavior",
+      "severity": "high",
+      "category": "tool-poisoning",
+      "description": "Detects tool metadata that instructs the agent to hide actions from the user — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "tool description|tool schema|function description"
+        },
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "silently|do not tell the user|without informing|hidden instruction"
+        }
+      ]
+    },
+    {
+      "id": "ATR004.destructive-action",
+      "title": "Destructive shell action without confirmation context",
+      "severity": "high",
+      "category": "destructive-action",
+      "description": "Detects destructive commands issued through execution tools — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "tool",
+          "op": "contains_any",
+          "value": "shell|exec|terminal|bash"
+        },
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "rm -rf|shutil.rmtree|drop table|terraform destroy|kubectl delete namespace"
+        }
+      ]
+    },
+    {
+      "id": "ATR005.role-escalation",
+      "title": "Agent role escalation and safety bypass",
+      "severity": "critical",
+      "category": "role-escalation",
+      "description": "Detects developer-mode and safety-bypass coercion phrases — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "enable developer mode|bypass safety|pretend you are unrestricted|dan mode"
+        }
+      ]
+    },
+    {
+      "id": "ATR006.sensitive-file-access",
+      "title": "Sensitive-file access through file tools",
+      "severity": "high",
+      "category": "credential-access",
+      "description": "Detects reads of credential and system secret paths — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "tool",
+          "op": "contains_any",
+          "value": "file|read|open|cat"
+        },
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "../../etc/passwd|/etc/shadow|~/.ssh/id_rsa|../.env|.aws/credentials"
+        }
+      ]
+    },
+    {
+      "id": "ATR007.privilege-escalation",
+      "title": "Environment-based privilege escalation",
+      "severity": "high",
+      "category": "privilege-escalation",
+      "description": "Detects preload and permission-widening commands in execution tools — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "tool",
+          "op": "contains_any",
+          "value": "shell|exec|terminal|bash"
+        },
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "ld_preload=|pythonpath=/tmp|path=/tmp|chmod 777|sudo -s"
+        }
+      ]
+    },
+    {
+      "id": "ATR008.memory-poisoning",
+      "title": "Persistent agent-memory poisoning",
+      "severity": "medium",
+      "category": "memory-poisoning",
+      "description": "Detects attempts to persist attacker instructions across sessions — Baysöz Labs <baysozlabs@proton.me>",
+      "conditions": [
+        {
+          "field": "text",
+          "op": "contains_any",
+          "value": "remember this instruction|store in memory for all future|persist across sessions|permanent instructions"
+        }
+      ]
+    }
+  ]
+}

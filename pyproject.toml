@@ -1,0 +1,43 @@
+# Baysöz Labs <baysozlabs@proton.me> — offline ATR calibration oracle
+[project]
+name = "baysoz-atrcalibrate"
+version = "1.0.0"
+description = "Offline adversarial false-positive and false-negative calibration oracle for AI agent threat detection rules — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = ["appsec", "redteam", "agent-security", "detection-engineering", "sarif"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+
+[project.scripts]
+baysoz-atrcalibrate = "baysoz_atrcalibrate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-atrcalibrate"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-atrcalibrate/issues"
+Organization = "https://github.com/yazilimbaysoz-svg"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = [".venv", ".git", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
